@@ -1,0 +1,25 @@
+# One paid web service. PostgreSQL is provided separately by Neon.
+services:
+  - type: web
+    name: techhiring
+    runtime: python
+    region: singapore
+    buildCommand: python -m pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: bash release.sh
+    startCommand: bash start.sh
+    healthCheckPath: /healthz
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_DATABASE_URL
+        sync: false
+      - key: PUBLISHER
+        sync: false
+      - key: SUPPORT_EMAIL
+        sync: false
