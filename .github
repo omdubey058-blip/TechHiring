@@ -1,1 +1,30 @@
+name: Django checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 8
+    env:
+      ENVIRONMENT: development
+      SECRET_KEY: ci-only-unused-outside-this-run-051a45m27fb9117z036de4p4
+      DATABASE_URL: postgresql://postgres:ci@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: ruff check .
+      - run: python manage.py makemigrations --check
+      - run: python manage.py test tests.test_site tests.test_launch tests.browser
+      - run: ENVIRONMENT=production SITE_URL=https://ci.example.org python manage.py collectstatic --noinput
+      - run: ENVIRONMENT=production SITE_URL=https://ci.example.org python manage.py check --deploy --fail-level WARNING
 
