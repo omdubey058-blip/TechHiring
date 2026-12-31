@@ -1,0 +1,1 @@
+{% load ui %}<div class="guides">{% for a in guides %}<a class="panel pad" href="{{ a.get_absolute_url }}">{% icon 'book-open' %}<h3>{{ a.title }}</h3><p>{{ a.summary }}</p>Read guide {% icon 'arrow-right' %}</a>{% empty %}<p>No published guides yet.</p>{% endfor %}</div>

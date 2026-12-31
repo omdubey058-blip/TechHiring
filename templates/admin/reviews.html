@@ -1,0 +1,32 @@
+{% extends "admin/base_site.html" %}{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/publishing.css' %}">{% endblock %}
+{% block bodyclass %}studio{% endblock %}
+{% block content %}
+<div class="studio-head"><a href="{% url 'admin:jobs_job_changelist' %}">Manage jobs</a>
+{% if perms.support.view_message %}<a href="{% url 'admin:support_message_changelist' %}?resolved__exact=0">{{ reports }} open messages</a>{% endif %}</div>
+{% if failed %}<p role="alert">{{ failed }} channel deliveries failed. Check channel credentials and share missed updates manually.</p>{% endif %}
+<nav class="review-tabs">{% for key,label,count in tabs %}<a href="?show={{ key }}" {% if key == section %}aria-current="page"{% endif %}>{{ label }} <b>{{ count }}</b></a>{% endfor %}</nav>
+<p>Check soon lists paused jobs, link warnings and checks due within 48 hours. Confirm each vacancy on the employer site before renewing it.</p>
+{% for job in page %}
+<section class="review-row">
+<h2>{{ job.title }} · {{ job.company }}</h2>
+<p>{{ job.availability }} · Review by {{ job.next_check|date:"j M, g:i A" }} · Deadline {{ job.deadline|date:"j M, g:i A"|default:"not listed" }}</p>
+{% if job.link_warning %}<strong>{{ job.link_warning }}</strong>{% endif %}
+<p><a href="{% url 'admin:jobs_job_change' job.original_id %}">Edit job</a>
+{% if job.availability != 'Closed' and not job.demo %} · <a href="{{ job.apply }}" target="_blank" rel="noopener noreferrer">Check {{ job.host }} ↗</a>{% endif %}</p>
+{% if job.original.status != 'paused' and job.closure != 'Paused by publisher' and job.availability != 'Closed' %}
+<form action="{% url 'admin:jobs_reverify' job.original_id %}" method="post">{% csrf_token %}
+<input type="hidden" name="release" value="{{ job.pk }}"><input type="hidden" name="version" value="{{ job.updated.isoformat }}">
+<label><input type="checkbox" name="checked" value="yes" required> I've checked the link and the role is open</label>
+<input type="submit" class="default" value="Reverify">
+</form>{% endif %}
+{% if job.share %}<details><summary>Share job alert</summary>
+<p><a href="{{ job.share.whatsapp }}" target="_blank" rel="noreferrer">Share on WhatsApp</a> · <a href="{{ job.share.telegram }}" target="_blank" rel="noreferrer">Share on Telegram</a></p>
+<textarea readonly rows="5" aria-label="Copy this announcement for your channel">{{ job.share.message }}</textarea>
+</details>{% endif %}
+{% for alert in job.original.announcements.all %}<p>{{ alert.channel|title }} · {{ alert.state|capfirst }}</p>{% endfor %}
+</section>
+{% empty %}<p>No jobs in this section.</p>{% endfor %}
+{% if page.has_previous %}<a href="?show={{ section }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="?show={{ section }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+{% endblock %}

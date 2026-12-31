@@ -1,0 +1,47 @@
+{% extends 'base.html' %}{% load static ui %}
+{% block content %}
+<section class="mast {% if not home %}compact{% endif %}"><div class="wrap">
+{% if home %}<img class="campus" src="{% static 'img/campus.svg' %}" alt="">
+<h1>Find your next <span>opportunity</span></h1>
+<p>Off-campus jobs and internships for engineering students and freshers.</p>{% else %}<h1>{% if interns %}Engineering internships{% else %}Explore jobs{% endif %}</h1>{% endif %}
+<form id="search" action="{{ base }}" role="search">
+<label class="field">{% icon 'search' %}<input type="search" aria-label="Search by job title, skill or company" name="q" placeholder="Job title, skill or company" maxlength="100" value="{{ form.q.value|default:'' }}"></label>
+<label class="location">{% icon 'map-pin' %}{{ form.location }}{% icon 'chevron-down' %}</label>
+<button class="primary">Search {% if interns %}internships{% else %}jobs{% endif %}</button></form>
+{% if home %}<div class="popular"><b>Popular:</b> <a href="/jobs?q=Software+Engineer">Software Engineer</a><a href="/jobs?q=Data+Analyst">Data Analyst</a><a href="/jobs?experience=0">Fresher jobs</a></div>{% endif %}
+</div></section>
+{% if home %}
+  {% if ad_slot or ad_preview %}
+    <div class="wrap home-banner">{% include 'parts/ad.html' with position="banner" label="AdSense banner" %}</div>
+  {% endif %}
+{% endif %}
+{% if telegram or whatsapp %}<div class="wrap">{% include 'parts/channels.html' %}</div>{% endif %}
+<div class="wrap layout">
+<aside class="filters panel" id="filters"><div class="between"><h2>{% icon 'sliders-horizontal' %} Filters</h2><a href="{{ base }}">Reset all</a><button class="close" aria-label="Close filters" hidden>{% icon 'x' %}</button></div>
+{% for group in groups %}{% if group.field.choices %}<details {% if forloop.counter <= 3 or group.value %}open{% endif %}><summary>{{ group.label }}{% icon 'chevron-down' %}</summary>
+<div class="checks {{ group.name }}">{% for value,label in group.field.choices %}<label><input form="search" type="checkbox" name="{{ group.name }}" value="{{ value }}" {% if value in group.value %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div></details>{% endif %}{% endfor %}
+<details {% if form.experience.value %}open{% endif %}><summary>Experience{% icon 'chevron-down' %}</summary><select form="search" name="experience" aria-label="Experience">{% for v,t in form.experience.field.choices %}<option value="{{ v }}" {% if v == form.experience.value %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></details>
+<label class="unknown"><input type="checkbox" name="unknown" form="search" {% if form.unknown.value %}checked{% endif %}>Include unspecified academic criteria</label>
+<button form="search" class="primary filter-submit">Apply filters</button>
+</aside>
+<div class="results">
+<div class="between results-head"><h2>{% if home %}Latest openings{% else %}{{ title }}{% endif %} <span class="total">{{ page.paginator.count }}</span></h2>
+<button id="showfilters" hidden>{% icon 'sliders-horizontal' %} Filters</button>
+<label class="sort"><span>Sort by:</span> <select name="sort" aria-label="Sort by" form="search"><option value="">Newest first</option><option value="closing" {% if form.sort.value == 'closing' %}selected{% endif %}>Closing soon</option></select>{% icon 'chevron-down' %}</label></div>
+{% if chips %}<div class="chips">{% for label,url in chips %}<a href="{{ url }}">{{ label }} {% icon 'x' %}</a>{% endfor %}</div>{% endif %}
+{% if form.errors %}<div class="panel pad">Some filters are unavailable. <a href="{{ base }}">Clear filters</a></div>{% endif %}
+{% for job in page %}
+  {% if not home and forloop.first and forloop.last %}{% include 'parts/ad.html' with position="listing" label="Display ad" %}{% endif %}
+  {% include 'parts/card.html' %}
+  {% if home and forloop.counter == 3 and not forloop.last %}
+    {% include 'parts/ad.html' with ad_slot=feed_slot position="feed" label="In-feed ad" %}
+  {% elif not home and forloop.first and not forloop.last %}
+    {% include 'parts/ad.html' with position="listing" label="Display ad" %}
+  {% endif %}
+{% empty %}<div class="panel pad"><h3>No matching openings</h3><p>Try a different keyword, or remove a branch or location filter.</p><a href="{{ base }}">Reset all filters</a> · <a href="/guides">Read career guides</a></div>{% endfor %}
+{% if home %}<a href="/jobs" class="outline">View all jobs {% icon 'arrow-right' %}</a>{% else %}<div class="pagination">{% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %} Page {{ page.number }} of {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</div>{% endif %}
+</div></div>
+
+{% if home %}<div class="wrap lower">{% if closing %}<h2>Closing soon</h2>{% for j in closing %}<a class="panel between notice" href="{{ j.get_absolute_url }}">{{ j.title }} · {{ j.company }} <span>{{ j.deadline|date:"j M" }}</span></a>{% endfor %}{% endif %}
+{% if guides %}<h2>Career guides</h2>{% include 'parts/guides.html' %}{% endif %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+<details class="social-dock" id="social-dock">
+  <summary aria-label="Connect with us on social media" aria-controls="social-options">
+    <svg class="dock-people" viewBox="0 0 36 36" aria-hidden="true">
+      <g fill="#b7ffed">
+        <circle cx="6.7" cy="13.6" r="3.75"/><circle cx="29.3" cy="13.6" r="3.75"/>
+        <path d="M1 24.3c0-3 2.3-5.1 5.7-5.1 1.4 0 2.5.3 3.4.8-2.4 1.6-3.9 4-4.2 7H3.5A2.5 2.5 0 0 1 1 24.3Zm34 0c0-3-2.3-5.1-5.7-5.1-1.4 0-2.5.3-3.4.8 2.4 1.6 3.9 4 4.2 7h2.4a2.5 2.5 0 0 0 2.5-2.7Z"/>
+      </g>
+      <g fill="white"><circle cx="18" cy="10.8" r="5.8"/>
+        <path d="M8 27.7c0-5.2 4.3-8.7 10-8.7s10 3.5 10 8.7c0 1.7-1.4 3.1-3.1 3.1H11.1A3.1 3.1 0 0 1 8 27.7Z"/>
+      </g>
+    </svg>
+    <svg class="dock-cross" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+  </summary>
+  <div class="social-options" id="social-options" role="group" aria-label="Social channels">
+    <strong class="social-heading">Connect with us</strong>
+    {% for key, label, url in social_links %}
+    <a class="social-link" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ brand }} on {{ label }} (opens in a new tab)">
+      {{ label }}
+      {% include 'parts/social_logo.html' %}
+    </a>
+    {% empty %}
+    <div class="social-soon">
+      <div aria-hidden="true">
+        {% for key, label in social_preview %}{% include 'parts/social_logo.html' %}{% endfor %}
+      </div>
+      <p>Channel links coming soon</p>
+    </div>
+    {% endfor %}
+  </div>
+</details>

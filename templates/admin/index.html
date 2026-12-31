@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/publishing.css' %}">{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block bodyclass %}studio{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<section class="studio-home">
+  <h1>Editorial dashboard</h1>
+  <p>Choose what to post.</p>
+  <div class="studio-grid">
+    {% if perms.jobs.add_job or perms.jobs.view_job %}
+    <a class="studio-card" href="{% if perms.jobs.add_job %}{% url 'admin:jobs_job_add' %}{% else %}{% url 'admin:jobs_job_changelist' %}{% endif %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 12v4"/></svg>
+      <div><strong>Job Posting</strong>{% if perms.jobs.publish %}<small class="review-count">{{ due_count }} to check · {{ closing_count }} closing soon</small>{% endif %}</div><span aria-hidden="true">→</span>
+    </a>
+    {% endif %}
+    {% if perms.publishing.add_article or perms.publishing.view_article %}
+    <a class="studio-card story" href="{% if perms.publishing.add_article %}{% url 'admin:publishing_article_add' %}{% else %}{% url 'admin:publishing_article_changelist' %}{% endif %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M8 16h8M8 12h2M8 8h2M13 11l.5-3.5 5-5q1-1 2 0l1 1q1 1 0 2l-5 5z"/></svg>
+      <strong>Article Posting</strong><span aria-hidden="true">→</span>
+    </a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

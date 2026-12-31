@@ -1,0 +1,10 @@
+<div class="mark m{{ job.employer.mark }}" aria-hidden="true">
+{% if job.company_logo %}<img class="company-logo" src="data:image/png;base64,{{ job.company_logo }}" width="44" height="44" alt="">
+{% elif not job.employer.mark %}{{ job.company|first }}{% else %}<svg viewBox="0 0 48 48" fill="currentColor">
+{% if job.employer.mark == 1 %}<path d="M4 40 21 7h10L14 40z"/><path d="M21 40 33 17l12 23H34l-2-6-2 6z" fill="#77acff"/>
+{% elif job.employer.mark == 2 %}<path d="M2 24q10-25 23-12t21-2q-10 26-23 13T2 24" fill="#2cb18c"/><path d="M2 38q10-25 23-12t21-2q-10 26-23 13T2 38"/>
+{% elif job.employer.mark == 3 %}<path d="M3 15 24 4l21 11-21 11zm1 9 6-3 14 8 14-8 6 3-20 11zm0 9 6-3 14 8 14-8 6 3-20 11z"/>
+{% elif job.employer.mark == 4 %}<circle cx="24" cy="24" r="14"/><ellipse cx="24" cy="24" rx="23" ry="7" stroke="currentColor" stroke-width="3" fill="none" transform="rotate(-40 24 24)"/>
+{% elif job.employer.mark == 5 %}<path d="M8 28 29 1l-3 18h14L16 46l5-18z"/>
+{% else %}<path d="M4 4h18v18H4zm22 0h18v18H26zM4 26h18v18H4zm22 0h18v18H26z"/>{% endif %}
+</svg>{% endif %}</div>

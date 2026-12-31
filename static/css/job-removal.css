@@ -1,0 +1,18 @@
+body a.job-delete-link,body a.job-delete-link:visited{color:#ad252e;background:#fff6f5;border:1px solid #f1bdbd;display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;padding:7px 13px;min-height:36px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap}
+body a.job-delete-link:hover,body a.job-delete-link:focus{background:#ffe5e3;color:#8e1f28}
+.job-delete-edit{float:right;margin:0 0 12px 12px}
+.removal-dialog{box-sizing:border-box;border:0;padding:0;background:transparent;width:min(540px,94vw);max-height:92dvh;border-radius:18px;box-shadow:0 26px 90px #0c213c45}
+.removal-dialog::backdrop{background:#071e36a6}
+.removal-card{box-sizing:border-box;width:100%;max-width:540px;margin:auto;background:#fff;color:#122c44;border:1px solid #d8e1e9;border-radius:17px;padding:clamp(16px,4vw,28px);overflow-wrap:anywhere;white-space:normal}
+.removal-card #removal-heading{color:#182d42;font-size:clamp(20px,4vw,24px);font-weight:700;line-height:1.3;margin:0 0 12px}
+.removal-card p{color:#435569;font-size:14px;line-height:1.55;padding:0;margin:10px 0}
+.removal-card ul.removal-items{padding:0;margin:18px 0;max-height:32dvh;overflow:auto;border:1px solid #dee5ea;border-radius:10px;background:#f6f9fb}
+.removal-card .removal-items li{display:grid;gap:4px;padding:12px 14px;list-style:none;line-height:1.4;font-size:14px}
+.removal-items li+li{border-top:1px solid #dee5ea}
+.removal-items span,.removal-items small{font-size:13px;color:#526377}
+.removal-controls{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin-top:22px;flex-wrap:wrap}
+.removal-card .removal-controls :is(a,button){box-sizing:border-box;color:#123044;background:#fff;border:1px solid #bccbd6;border-radius:9px;font-size:14px;line-height:1.4;font-weight:600;cursor:pointer;padding:12px 15px;text-align:center}
+.removal-card .removal-controls button{color:#fff;background:#b32432;border-color:#b32432}
+.removal-card .removal-controls button:hover{background:#981c27}
+.removal-card :focus-visible{outline:3px solid #108578;outline-offset:2px}
+@media(max-width:540px){.removal-controls>*{width:100%}.job-delete-edit{float:none;margin:0 0 8px}body a.job-delete-link{min-height:44px}}

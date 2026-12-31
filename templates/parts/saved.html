@@ -1,0 +1,1 @@
+{% for id,job in entries %}{% if job %}{% include 'parts/card.html' %}{% else %}<div class="panel pad between">Opening unavailable <button data-save="{{ id }}">Remove</button></div>{% endif %}{% empty %}<div class="panel pad"><h3>No saved jobs yet</h3><p>Select the bookmark icon on an opening to find it here.</p><a href="/jobs">Browse jobs →</a></div>{% endfor %}

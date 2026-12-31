@@ -1,0 +1,19 @@
+<section class="search-proof" aria-label="Search result preview"
+  {% if editing %}hidden data-prefix="{{ job_url_prefix }}" data-slug="{{ original.slug }}"{% endif %}>
+  <div class="search-proof-heading">
+    <strong>Search result preview</strong>
+    <span>Illustration only</span>
+  </div>
+  <div class="search-proof-body">
+    <div class="search-proof-brand">{{ brand }}</div>
+    <div class="search-proof-url">{{ canonical }}</div>
+    <div class="search-proof-title">{{ page_title }}</div>
+    <div class="search-proof-summary">{{ page_description }}</div>
+  </div>
+  {% if editing %}
+  <div class="search-proof-info">
+    <span class="seo-length"></span>
+    <span class="seo-match" hidden></span>
+  </div>
+  {% endif %}
+</section>

@@ -1,0 +1,11 @@
+{% if ad_slot and ads_ready and not preview_tools %}
+<aside class="adbox" aria-label="Advertisement" hidden
+       data-position="{{ position }}" data-client="{{ client }}" data-slot="{{ ad_slot }}"{% if position == 'feed' %} data-layout-key="{{ feed_layout_key }}"{% endif %}>
+  <span>Advertisements</span><div></div>
+</aside>
+{% elif ad_preview and not preview_tools %}
+<aside class="placement-preview" data-position="{{ position }}" aria-label="{{ label }} preview">
+  <strong>{{ label }}</strong>
+  <small>Local preview</small>
+</aside>
+{% endif %}

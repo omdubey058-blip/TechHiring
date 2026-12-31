@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/job-removal.css' %}">{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<div id="job-removal-review" class="removal-card">
+  <h1 id="removal-heading">Delete {{ jobs|length }} job{{ jobs|length|pluralize }} permanently?</h1>
+  <p id="removal-warning">This will remove the selected draft{{ jobs|length|pluralize }}, any published copies and their eligibility details. <strong>You cannot undo this.</strong></p>
+  <ul class="removal-items" tabindex="0" aria-label="Jobs to delete">
+    {% for item in jobs %}
+      <li>
+        <strong>{{ item.title }}</strong>
+        <span>{{ item.company }} · {{ item.cities|join:", " }} · #{{ item.pk }}</span>
+        {% if item.release %}
+          {% if item.release.title != item.title or item.release.company != item.company %}<span>Published as {{ item.release.title }} at {{ item.release.company }}</span>{% endif %}
+          <small>{{ item.release.get_absolute_url }} · {{ item.release.availability }}</small>
+        {% else %}<small>Draft only</small>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  <p>Company profiles, logos and audit history will stay. To keep the job page, use Close instead.</p>
+  <form method="post" action="{% url 'admin:jobs_job_confirm_removal' %}" class="removal-controls">
+    {% csrf_token %}
+    <input type="hidden" name="ticket" value="{{ ticket }}">
+    <a href="{% url 'admin:jobs_job_changelist' %}" class="removal-cancel" autofocus>Cancel</a>
+    <button type="submit" name="confirm" value="delete">Delete {{ jobs|length }} job{{ jobs|length|pluralize }} permanently</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% if telegram or whatsapp %}
+<section class="job-alerts" aria-label="Job alerts">
+  <div><strong>Get new job alerts</strong><small>Follow our channels for the latest openings.</small></div>
+  <div class="channel-links">
+    {% if telegram %}<a href="{{ telegram }}" target="_blank" rel="noopener noreferrer" class="tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 7 8-17Zm0 0L10 13"/></svg>Telegram</a>{% endif %}
+    {% if whatsapp %}<a href="{{ whatsapp }}" target="_blank" rel="noopener noreferrer" class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a9 9 0 1 1 4 4l-5 1 1-5Z"/><path d="M8 8q0 7 8 8M8 8l2 2m6 6-2-2"/></svg>WhatsApp</a>{% endif %}
+  </div>
+</section>
+{% endif %}

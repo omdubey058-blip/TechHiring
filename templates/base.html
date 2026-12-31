@@ -1,0 +1,39 @@
+{% load static ui %}<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title|default:"Latest IT Jobs for Freshers & Off Campus Drives | TechHiring.in" }} | {{ brand }}</title>
+<meta name="description" content="{{ description|default:'Find the latest IT jobs, off campus drives,
+software engineering openings and internships for BTech, BE, MCA and BCA freshers across India, Find off-campus jobs, engineering internships and graduate programmes in India. Filter by branch, graduation year and location.'|truncatechars:160 }}">
+<meta property="og:site_name" content="{{ brand }}">
+<meta property="og:title" content="{% if page_title %}{{ page_title }}{% else %}{{ title }} | {{ brand }}{% endif %}"><meta property="og:type" content="website">
+<meta property="og:description" content="{% if page_description %}{{ page_description }}{% else %}{{ description|default:'Engineering jobs, internships and practical career guides.'|truncatechars:160 }}{% endif %}">
+{% if dev or noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if canonical %}<link rel="canonical" href="{{ canonical }}"><meta property="og:url" content="{{ canonical }}">{% endif %}
+{% if home and search_token %}<meta name="google-site-verification" content="{{ search_token }}">{% endif %}
+{% if home and client %}<meta name="google-adsense-account" content="{{ client }}">{% endif %}
+{% if schema %}<script type="application/ld+json">{{ schema|safe }}</script>{% endif %}
+<link rel="icon" href="{% static 'img/logo.svg' %}"><link rel="preload" href="{% static 'fonts/jakarta.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link href="{% static 'css/site.css' %}" rel="stylesheet">
+{% if preview_tools and job %}<link href="{% static 'css/seo.css' %}" rel="stylesheet">{% endif %}
+<script src="{% static 'js/app.js' %}" defer></script>
+{% if not preview_tools %}<link rel="stylesheet" href="{% static 'css/social-dock.css' %}">
+<script src="{% static 'js/social-dock.js' %}" defer></script>{% endif %}
+{% if ads_ready %}{% if cookiebot_id %}<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{{ cookiebot_id }}" data-framework="TCF" defer></script>{% else %}<script defer src="{{ cmp }}"></script>{% endif %}<script defer src="{% static 'js/ads.js' %}"></script>{% endif %}
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+<a href="/" class="brand"><img src="{% static 'img/logo.svg' %}" width="41" height="38" alt="">{% if brand == 'TechHiring.in' %}Tech<span>Hiring.in</span>{% else %}{{ brand }}{% endif %}</a>
+<nav id="nav"><a href="/" {% if nav == 'Home' %}aria-current="page"{% endif %}>Home</a><a href="/jobs" {% if nav == 'Jobs' %}aria-current="page"{% endif %}>Jobs</a><a href="/internships" {% if nav == 'Internships' %}aria-current="page"{% endif %}>Internships</a><a href="/guides" {% if nav == 'Guides' %}aria-current="page"{% endif %}>Career Guides</a></nav>
+<a class="saved-link" href="/saved" {% if nav == 'Saved' %}aria-current="page"{% endif %}>{% icon 'bookmark' %}Saved<span class="desktop">Jobs</span><span id="count" hidden></span></a>
+<button id="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">{% icon 'menu' %}</button>
+</div></header>
+<main id="main">
+{% if preview_tools %}{% include 'parts/preview.html' %}{% elif request.user.is_staff and job or request.user.is_staff and article %}
+{% for message in messages %}<div class="wrap proof"><div class="proof-bar" role="status"><strong>{{ message }}</strong><a href="{% url 'admin:index' %}">Back to dashboard</a></div></div>{% endfor %}
+{% endif %}{% block content %}{% endblock %}</main>
+<footer><div class="wrap"><div><b>{{ brand }}</b><p>Engineering careers across India</p></div><div class="footlinks"><a href="/about">About</a><a href="/contact">Contact</a><a href="/editorial-policy">Editorial policy</a><a href="/corrections">Corrections</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a>{% if ads_ready %}<button data-privacy>Privacy choices</button>{% endif %}</div></div>
+{% if demo %}<p class="wrap">Development preview with fictional employers and sample jobs. Applications are simulated.</p>{% endif %}</footer>
+{% if not preview_tools %}{% include 'parts/social_dock.html' %}{% endif %}
+<div id="toast" role="status"></div>
+</body></html>

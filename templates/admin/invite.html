@@ -1,0 +1,5 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+<p>Provision a new editor. Give the initial credentials to the editor privately and require a password change. Production access also requires an administrator to enrol their authenticator.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit" class="button">Create editor</button></form>
+{% endblock %}

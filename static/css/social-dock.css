@@ -1,0 +1,140 @@
+/* Kept outside the header navigation and mobile filter sheet. */
+.social-dock {
+  --size: 60px;
+  --edge: 26px;
+  --bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  z-index: 7;
+  inset: auto calc(var(--edge) + env(safe-area-inset-right, 0px)) var(--bottom) auto;
+  width: var(--size);
+  padding: 0;
+  border: 0;
+  transform: translateY(calc(-1 * var(--lift, 0px)));
+}
+.social-dock summary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--size);
+  width: var(--size);
+  background: linear-gradient(145deg,#00a68b,#006e65 78%);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 5px 18px #00463c40, 0 1px 4px #13384721;
+  touch-action: manipulation;
+}
+.social-dock summary:focus-visible, .social-link:focus-visible {
+  outline: 3px solid #ed9d20;
+  outline-offset: 3px;
+}
+.social-dock summary::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.social-dock summary .dock-people,.social-dock summary .dock-cross {
+  width: 66% !important;
+  height: auto;
+  grid-area: 1/1;
+  transition: opacity .17s, transform .22s;
+}
+.social-dock[open] .dock-people {transform:none}
+.social-dock .dock-cross {opacity:0; transform:rotate(-50deg)}
+.social-dock[open]:not(.hover-open) summary {background:#103c42}
+.social-dock[open]:not(.hover-open) .dock-people {opacity:0; transform:scale(.7) rotate(28deg)}
+.social-dock[open]:not(.hover-open) .dock-cross {opacity:1; transform:none}
+.social-options {
+  position:absolute;
+  bottom:100%;
+  right:-5px;
+  width:max-content;
+  max-width:calc(100vw - 48px);
+  display:grid;
+  gap:4px;
+  padding:14px 8px 8px;
+  margin-bottom:12px;
+  background:white;
+  border-radius:22px;
+  border:1px solid #dde9ea;
+  box-shadow:0 6px 30px #112e422b,0 1px 4px #1631420d;
+  max-height:calc(100dvh - var(--size) - var(--bottom) - var(--lift, 0px) - 20px);
+}
+.social-heading {
+  padding:2px 11px 11px;
+  font-size:15px;
+  color:#12293e;
+  font-weight:800;
+  letter-spacing:-.035em;
+  border-bottom:1px solid #e5eef1;
+}
+.social-soon {padding:10px 10px 6px;text-align:center}
+.social-soon > div {display:flex;justify-content:center;gap:9px}
+.social-soon .social-logo {width:36px;height:36px}
+.social-soon p {margin:10px 0 0;color:#425b70;font-size:13px}
+.social-options::after {
+  content:"";
+  position:absolute;
+  bottom:-13px;
+  right:0;
+  height:14px;
+  width:100%;
+}
+.social-link {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:4px 5px 4px 11px;
+  border-radius:14px;
+  color:#152f45;
+  font-size:14px;
+  font-weight:750;
+  background:white;
+}
+.social-link:hover,.social-link:focus-visible {color:var(--teal); background:#f0fffa}
+.social-logo {width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.social-dock .social-logo svg {width:26px;height:26px;transform:none}
+.social-whatsapp {background:#11b969}
+.social-instagram {background:radial-gradient(circle at 28% 100%,#ffce54 2%,#ff5a38 30%,#d62480 57%,#713fdf 91%)}
+.social-youtube {background:#f11324}
+.social-telegram {background:linear-gradient(#2db6f0,#118bce)}
+body:has(.filters.open) .social-dock {display:none}
+body:has(.social-dock) footer {padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+@media (max-width:780px) {
+  .social-dock {--size:54px;--edge:16px}
+  body:has(.social-dock) #toast:not(:empty) {bottom:calc(86px + env(safe-area-inset-bottom,0px));pointer-events:none}
+}
+@media (max-height:460px) {
+  .social-dock {--edge:12px;--size:48px}
+  .social-options {overflow-y:auto;padding:8px;right:-4px;gap:3px}
+  .social-options::after {display:none}
+  .social-link {gap:12px;padding:3px 3px 3px 14px}
+  .social-logo {width:38px;height:38px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .social-dock:not([open]):not(.discovered) summary::after {animation:dock-pulse 1.55s ease-out 3}
+  .social-dock:not([open]):not(.discovered) .dock-people {animation:dock-pop 1.55s ease-out 3}
+  .social-dock[open] .social-options {animation:dock-reveal .18s ease-out backwards}
+  .social-dock[open] .social-link {
+    transform-origin:90% 100%;
+    animation:dock-reveal .21s cubic-bezier(.2,.8,.35,1.15) backwards;
+  }
+  .social-dock[open] .social-link:nth-last-child(2) {animation-delay:35ms}
+  .social-dock[open] .social-link:nth-last-child(3) {animation-delay:70ms}
+  .social-dock[open] .social-link:nth-last-child(4) {animation-delay:105ms}
+}
+@media (prefers-reduced-motion:reduce) {.social-dock summary svg {transition:none}}
+@keyframes dock-pulse {
+  0% {box-shadow:0 0 0 0 #00a08780}
+  85%,100% {box-shadow:0 0 0 15px #00a08700}
+}
+@keyframes dock-pop {
+  0%,36%,100% {transform:none}
+  16% {transform:translateY(-2px) scale(1.1)}
+}
+@keyframes dock-reveal {
+  from {opacity:0;transform:translateY(10px) scale(.92)}
+  to {opacity:1;transform:none}
+}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load ui %}{% block content %}
+<div class="wrap reading narrow">{% if guide %}<a href="/guides" class="back">{% icon 'arrow-left' %} Career guides</a>{% endif %}
+<article class="panel pad prose"><h1>{% if article.slug == "about" and article.title == "About us" %}About {{ brand }}{% else %}{{ article.title }}{% endif %}</h1><p>{{ article.summary }}</p>
+{% if starter %}<p class="sample-copy">Sample page · Awaiting publisher review</p>
+{% else %}<p class="byline">{{ article.author }} · Updated {{ article.updated|date:"j M Y" }}</p>{% endif %}
+{{ body }}{% if after %}{% include 'parts/ad.html' with position="guide" label="Display ad" %}{{ after }}{% endif %}
+{% if sources %}<h2>Sources</h2>{{ sources }}{% endif %}
+{% if not guide and not starter %}<p>{{ owner }} {% if contact_email %}<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% endif %}</p>{% endif %}
+{% if starter %}<div class="page-help"><a href="/contact">Contact us</a><a href="/corrections">Report a problem</a></div>{% endif %}
+</article>{% if guide and related %}<h2 class="section-title">More career guides</h2>{% include 'parts/guides.html' with guides=related %}{% endif %}</div>
+{% endblock %}

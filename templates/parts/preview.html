@@ -1,0 +1,25 @@
+<section class="wrap proof" aria-label="Publication controls">
+  {% for message in messages %}<p role="alert" class="proof-message">{{ message }}</p>{% endfor %}
+  <div class="proof-bar">
+    <div>
+      <strong>Preview {{ preview_tools.label }}</strong>
+      {% if job and job.pending_logo != None %}
+        <p>Publishing will {% if job.pending_logo %}update{% else %}remove{% endif %} the logo on all jobs for {{ job.company }}.</p>
+      {% endif %}
+      {% if preview_tools.can_publish %}
+        <p>{% if job %}By publishing, you confirm you checked this opening and its application link.{% else %}Check the article before publishing.{% endif %}</p>
+      {% else %}<p>Saved version · {% if job %}{{ job.status|capfirst }}{% else %}{{ article.status|capfirst }}{% endif %}</p>{% endif %}
+    </div>
+    <div class="proof-actions">
+      <a href="{{ preview_tools.list_url }}">All {{ preview_tools.label|lower }}s</a>
+      <a class="outline" href="{{ preview_tools.edit_url }}">Edit {{ preview_tools.label }}</a>
+      {% if preview_tools.can_publish %}
+      <form method="post">{% csrf_token %}
+        <input type="hidden" name="revision" value="{{ preview_tools.revision }}">
+        <button class="primary" type="submit">Publish Directly</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  {% if job %}{% include 'parts/search_result.html' %}{% endif %}
+</section>

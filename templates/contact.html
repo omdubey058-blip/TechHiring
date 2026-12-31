@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="wrap reading narrow"><h1>{{ title }}</h1>
+{% for msg in messages %}<p class="alert" role="status">{{ msg }}</p>{% endfor %}
+<p>{% if report %}Found a closed job, a broken application link or an incorrect detail? Include the job title and tell us what needs to change.{% else %}Send us a question, feedback or a suggestion for a career guide. For issues with an opening, use <a href="/corrections">Corrections</a>.{% endif %}</p>
+<p>Please leave out passwords, CVs and personal documents. Read our <a href="/privacy">privacy policy</a>.</p>
+<form method="post" class="panel pad contact">{% csrf_token %}{{ form.as_div }}<button class="primary">Send message</button></form></div>{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}{% load ui %}
+{% block content %}
+<div class="wrap reading"><a href="/jobs" class="back">{% icon 'arrow-left' %} All openings</a>
+{% if job.demo and not preview %}<p class="alert">Sample opening · This employer is fictional. You can try the application flow without submitting any data.</p>{% endif %}
+<div class="detail-layout">
+<article class="panel pad prose" {% if opened %}data-stop="{{ job.stop|date:'c' }}"{% endif %}>
+<div class="cardhead">{% include 'parts/mark.html' %}<div class="role"><h1>{{ job.title }}</h1><div class="company">{{ job.company }} <span class="badge">{{ job.kind }}</span></div></div>{% if not preview %}{% include 'parts/save.html' %}{% endif %}</div>
+{% include 'parts/ad.html' with position="display" label="Display ad" %}
+<h2>Job overview</h2>
+<div class="facts"><span>{% icon 'map-pin' %} {{ job.cities|join:", " }} · {{ job.mode }}</span><span>{% icon 'calendar-days' %} {% if job.published %}Published {{ job.published|date:"j M Y" }}{% else %}Unpublished{% endif %}</span></div>
+{% for rule in job.rules.all %}{% if not forloop.first %}<b>Or</b>{% endif %}<dl><dt>Degree</dt><dd>{{ rule.degrees|criteria }}</dd><dt>Branch</dt><dd>{{ rule.branches|criteria }}</dd><dt>Graduation year</dt><dd>{{ rule.batches|criteria }}</dd></dl>{% endfor %}
+<dl><dt>Experience</dt><dd>{{ job.experience }}</dd><dt>Eligible region</dt><dd>{{ job.region }}</dd><dt>Compensation</dt><dd>{{ job.pay|default:"Not disclosed" }}</dd></dl>
+<h2>Job description</h2>
+{{ job.summary|linebreaks }}
+{{ job.tasks|linebreaks }}
+{% include 'parts/ad.html' with ad_slot=article_slot position="article" label="In-article ad" %}
+<h2>Eligibility criteria</h2>
+{% if job.restrictions %}{{ job.restrictions|linebreaks }}{% endif %}
+<h3>Required skills</h3>{{ job.skills|linebreaks }}
+{% if job.preferred %}<h3>Preferred skills</h3>{{ job.preferred|linebreaks }}{% endif %}
+<p>The employer makes the final eligibility decision.</p>
+{% if job.preparation %}<div class="advice"><b>Preparation tip from our editors</b>{{ job.preparation|linebreaks }}</div>{% endif %}
+{% if opened or preview %}<h2>How to apply</h2>{{ job.steps|linebreaks }}{% endif %}
+<p class="byline">Written by {{ job.author }} · Updated {{ job.updated|date:"j M Y" }}</p>
+</article>
+<aside class="panel pad apply">
+{% if preview %}<h2>Application preview</h2>{% else %}<h2>{{ job.availability }}</h2><p>Checked {{ job.verified|date:"j M Y" }}</p>{% endif %}
+{% if opened or preview %}
+<b>Application deadline</b><p>{% if job.deadline %}{{ job.deadline|date:"j M Y" }}{% if not job.date_only %}, {{ job.deadline|date:"g:i A T" }}{% endif %}{% else %}Deadline not listed{% endif %} {{ job.deadline_note }}</p>
+{% if job.demo %}<a class="primary" href="/demo/apply/{{ job.slug }}">Try demo application {% icon 'arrow-up-right' %}</a>{% else %}
+{% if job.source %}<p><a href="{{ job.source }}" rel="noreferrer">Official source {% icon 'external-link' %}</a>{% if job.employer_date %} · {{ job.employer_date }}{% endif %}</p>{% endif %}
+{% if preview %}<p class="application-url"><a href="{{ job.apply }}" target="_blank" rel="noopener noreferrer">{{ job.apply }}</a></p>{% else %}<a class="primary" href="{{ job.apply }}" rel="noreferrer">Apply on employer site {% icon 'arrow-up-right' %}</a><small>{{ job.host }}</small>{% endif %}{% endif %}
+{% else %}<p>Applications are unavailable. <a href="/jobs">Explore active openings</a>.</p>{% endif %}
+{% if not preview %}<div class="actions"><button id="copy" hidden>{% icon 'link-2' %} Copy link</button><a href="/corrections?job={{ job.slug }}">Report a problem</a></div>{% endif %}
+{% if share %}<div class="share-job"><strong>Share this job</strong><a href="{{ share.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="{{ share.telegram }}" target="_blank" rel="noopener noreferrer">Telegram</a></div>{% endif %}
+<p class="safety">{% icon 'shield-check' %} Never pay for an interview or share passwords with recruiters.</p></aside></div>
+{% if not preview %}{% include 'parts/channels.html' %}{% endif %}
+{% if related and not preview %}<h2 class="section-title">Related jobs</h2>{% for j in related %}{% include 'parts/card.html' with job=j %}{% endfor %}{% endif %}
+</div>{% endblock %}

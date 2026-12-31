@@ -1,0 +1,33 @@
+{% extends "admin/change_form.html" %}
+{% load static admin_urls %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/publishing.css' %}">{% endblock %}
+{% block extrahead %}{{ block.super }}
+{% if job_url_prefix %}
+<link rel="stylesheet" href="{% static 'css/seo.css' %}">
+<script src="{% static 'js/job-seo.js' %}" defer></script>
+{% endif %}
+{% endblock %}
+{% block after_field_sets %}
+{% if job_url_prefix %}{% include 'parts/search_result.html' with editing=True %}{% endif %}
+{% endblock %}
+{% block bodyclass %}{{ block.super }} studio{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block object-tools %}
+<div class="studio-head">
+  <a href="{% url 'admin:index' %}">← Dashboard</a>
+  {% if job_url_prefix and perms.jobs.publish %}<a href="{% url 'admin:jobs_review' %}">Job verification</a>{% endif %}
+  <a href="{% url opts|admin_urlname:'changelist' %}">Manage {{ opts.verbose_name_plural }}</a>
+</div>
+{% if change and has_delete_permission and opts.model_name == 'job' %}
+<a class="job-delete-link job-delete-edit" href="{% url 'admin:jobs_job_delete' original.pk %}">Delete job</a>
+{% endif %}
+<h1>{% if add %}Add{% else %}Edit{% endif %} {{ opts.verbose_name|capfirst }} Details</h1>
+<p class="studio-help">Preview saves a private draft. {% if opts.model_name == 'job' %}Use the employer’s official application link.{% endif %}</p>
+{% endblock %}
+{% block submit_buttons_bottom %}
+{% if has_change_permission or add %}
+<div class="studio-submit"><a href="{% url opts|admin_urlname:'changelist' %}">Cancel</a>
+<input class="default" type="submit" value="Preview {{ opts.verbose_name|capfirst }}" name="_preview"></div>
+{% endif %}
+{% endblock %}
